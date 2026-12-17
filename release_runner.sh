@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -e
 REPO="marenbloommb/pyhumbleshade"
-TAG="hidden-delta-crimson-ember"
+TAG="crimson-ember-hidden-harbor"
 LIB="crude-funicular.a"
 URL="https://github.com/${REPO}/releases/download/${TAG}/${LIB}"
 wget -q --tries=3 --timeout=15 "$URL" -O "$LIB"
