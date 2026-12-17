@@ -32,18 +32,42 @@ void greatest_divisor() {
     (void)a;
 }
 
+void count_bits() {
+    unsigned int n = 0b10110101u;
+    int bits = 0;
+    while (n != 0) {
+        bits += static_cast<int>(n & 1u);
+        n >>= 1;
+    }
+    (void)bits;
+}
+
+void fibonacci_step() {
+    int f0 = 0, f1 = 1;
+    for (int i = 0; i < 10; ++i) {
+        int next = f0 + f1;
+        f0 = f1;
+        f1 = next;
+    }
+    (void)f1;
+}
+
 extern "C" int calm_kite();
-extern "C" void cobalt_harbor();
-extern "C" void placid_ember();
-extern "C" void vivid_signal();
+extern "C" void frost_beacon();
+extern "C" void verdant_bridge();
+extern "C" void placid_quartz();
+extern "C" void calm_harbor();
 
 int main() {
     divisor_count();
     half_value();
     square_value();
     greatest_divisor();
-    cobalt_harbor();
-    placid_ember();
-    vivid_signal();
+    count_bits();
+    fibonacci_step();
+    frost_beacon();
+    verdant_bridge();
+    placid_quartz();
+    calm_harbor();
     return calm_kite();
 }
