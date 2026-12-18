@@ -42,6 +42,22 @@ void fibonacci_step() {
     (void)f1;
 }
 
+void count_bits() {
+    unsigned int n = 0b10110101u;
+    int bits = 0;
+    while (n != 0) {
+        bits += static_cast<int>(n & 1u);
+        n >>= 1;
+    }
+    (void)bits;
+}
+
+void power_of_two() {
+    unsigned int n = 64u;
+    bool is_power = (n != 0u) && ((n & (n - 1u)) == 0u);
+    (void)is_power;
+}
+
 extern "C" int calm_kite();
 extern "C" void frost_beacon();
 extern "C" void verdant_bridge();
@@ -54,10 +70,13 @@ int main() {
     square_value();
     greatest_divisor();
     fibonacci_step();
+    count_bits();
+    power_of_two();
     frost_beacon();
     verdant_bridge();
     placid_quartz();
     calm_harbor();
+    return calm_kite();
     return calm_kite();
     return calm_kite();
 }
