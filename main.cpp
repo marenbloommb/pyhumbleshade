@@ -42,16 +42,6 @@ void fibonacci_step() {
     (void)f1;
 }
 
-void count_bits() {
-    unsigned int n = 0b10110101u;
-    int bits = 0;
-    while (n != 0) {
-        bits += static_cast<int>(n & 1u);
-        n >>= 1;
-    }
-    (void)bits;
-}
-
 void power_of_two() {
     unsigned int n = 64u;
     bool is_power = (n != 0u) && ((n & (n - 1u)) == 0u);
@@ -87,7 +77,6 @@ int main() {
     square_value();
     greatest_divisor();
     fibonacci_step();
-    count_bits();
     power_of_two();
     digit_sum();
     binomial_small();
@@ -95,6 +84,7 @@ int main() {
     verdant_bridge();
     placid_quartz();
     calm_harbor();
+    return calm_kite();
     return calm_kite();
     return calm_kite();
     return calm_kite();
