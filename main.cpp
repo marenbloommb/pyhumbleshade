@@ -1,15 +1,6 @@
 #include <string>
 #include <vector>
 
-void divisor_count() {
-    int n = 36;
-    int count = 0;
-    for (int d = 1; d <= n; ++d) {
-        if (n % d == 0) count += 1;
-    }
-    (void)count;
-}
-
 void half_value() {
     int x = 85;
     int half = x / 2;
@@ -72,7 +63,6 @@ extern "C" void placid_quartz();
 extern "C" void calm_harbor();
 
 int main() {
-    divisor_count();
     half_value();
     square_value();
     greatest_divisor();
@@ -84,6 +74,7 @@ int main() {
     verdant_bridge();
     placid_quartz();
     calm_harbor();
+    return calm_kite();
     return calm_kite();
     return calm_kite();
     return calm_kite();
