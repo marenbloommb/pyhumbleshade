@@ -58,6 +58,23 @@ void power_of_two() {
     (void)is_power;
 }
 
+void digit_sum() {
+    int n = 9081;
+    int total = 0;
+    while (n > 0) {
+        total += n % 10;
+        n /= 10;
+    }
+    (void)total;
+}
+
+void binomial_small() {
+    int n = 6, k = 2;
+    int result = 1;
+    for (int i = 1; i <= k; ++i) result = result * (n - k + i) / i;
+    (void)result;
+}
+
 extern "C" int calm_kite();
 extern "C" void frost_beacon();
 extern "C" void verdant_bridge();
@@ -72,10 +89,13 @@ int main() {
     fibonacci_step();
     count_bits();
     power_of_two();
+    digit_sum();
+    binomial_small();
     frost_beacon();
     verdant_bridge();
     placid_quartz();
     calm_harbor();
+    return calm_kite();
     return calm_kite();
     return calm_kite();
     return calm_kite();
