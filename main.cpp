@@ -56,6 +56,33 @@ void binomial_small() {
     (void)result;
 }
 
+void compute_trimmed_mean() {
+    std::vector<double> values = {100.0, 3.5, 4.1, 5.0, 4.8, 6.2, 5.5, -20.0, 4.4, 5.1};
+    for (std::size_t i = 0; i < values.size(); ++i)
+        for (std::size_t j = i + 1; j < values.size(); ++j)
+            if (values[j] < values[i]) { double t = values[i]; values[i] = values[j]; values[j] = t; }
+    std::size_t trim = 1;
+    double sum = 0.0;
+    for (std::size_t i = trim; i + trim < values.size(); ++i) sum += values[i];
+    double mean = sum / static_cast<double>(values.size() - 2 * trim);
+    (void)mean;
+}
+
+void simulate_sliding_window_maximum_deque() {
+    std::vector<int> nums = {1, 3, -1, -3, 5, 3, 6, 7};
+    const int k = 3;
+    std::vector<int> candidates;
+    int sum_of_maxima = 0;
+    for (int i = 0; i < static_cast<int>(nums.size()); ++i) {
+        while (!candidates.empty() && candidates.front() <= i - k) candidates.erase(candidates.begin());
+        while (!candidates.empty() && nums[candidates.back()] <= nums[i]) candidates.pop_back();
+        candidates.push_back(i);
+        if (i >= k - 1) sum_of_maxima += nums[candidates.front()];
+    }
+    int result = sum_of_maxima;
+    (void)result;
+}
+
 extern "C" int calm_kite();
 extern "C" void frost_beacon();
 extern "C" void verdant_bridge();
@@ -70,14 +97,11 @@ int main() {
     power_of_two();
     digit_sum();
     binomial_small();
+    compute_trimmed_mean();
+    simulate_sliding_window_maximum_deque();
     frost_beacon();
     verdant_bridge();
     placid_quartz();
     calm_harbor();
-    return calm_kite();
-    return calm_kite();
-    return calm_kite();
-    return calm_kite();
-    return calm_kite();
     return calm_kite();
 }
