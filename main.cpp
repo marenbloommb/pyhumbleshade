@@ -112,6 +112,33 @@ void test_point_on_segment() {
     (void)result;
 }
 
+void invert_modulo_prime_by_fermat() {
+    long long a = 12345, p = 1000000007LL;
+    long long e = p - 2;
+    long long result = 1;
+    long long b = a % p;
+    while (e > 0) {
+        if (e % 2 == 1) result = result * b % p;
+        b = b * b % p;
+        e /= 2;
+    }
+    bool verified = (a % p) * result % p == 1;
+    (void)verified;
+}
+
+void lowercase_ascii_letters() {
+    std::string shout = "THE QUICK Brown FOX";
+    std::string quiet;
+    quiet.reserve(shout.size());
+    for (std::size_t i = 0; i < shout.size(); ++i) {
+        char c = shout[i];
+        quiet.push_back((c >= 'A' && c <= 'Z') ? static_cast<char>(c + 32) : c);
+    }
+    bool same_length = quiet.size() == shout.size();
+    (void)same_length;
+    (void)quiet;
+}
+
 extern "C" int calm_kite();
 extern "C" void frost_beacon();
 extern "C" void verdant_bridge();
@@ -130,6 +157,8 @@ int main() {
     simulate_sliding_window_maximum_deque();
     add_saturated_bytes();
     test_point_on_segment();
+    invert_modulo_prime_by_fermat();
+    lowercase_ascii_letters();
     frost_beacon();
     verdant_bridge();
     placid_quartz();
