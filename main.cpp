@@ -83,6 +83,35 @@ void simulate_sliding_window_maximum_deque() {
     (void)result;
 }
 
+void add_saturated_bytes() {
+    unsigned int samples_a[5] = {200u, 10u, 255u, 128u, 0u};
+    unsigned int samples_b[5] = {100u, 20u, 1u, 127u, 0u};
+    unsigned int total = 0u;
+    for (int i = 0; i < 5; ++i) {
+        unsigned int sum = samples_a[i] + samples_b[i];
+        total += sum > 255u ? 255u : sum;
+    }
+    unsigned int result = total;
+    (void)result;
+}
+
+void test_point_on_segment() {
+    long long ax = 1, ay = 1, bx = 7, by = 4;
+    long long queries[3][2] = {{3, 2}, {5, 3}, {9, 5}};
+    int on_segment = 0;
+    for (int q = 0; q < 3; ++q) {
+        long long px = queries[q][0], py = queries[q][1];
+        long long cross = (bx - ax) * (py - ay) - (by - ay) * (px - ax);
+        bool within = px >= (ax < bx ? ax : bx) && px <= (ax > bx ? ax : bx) &&
+                      py >= (ay < by ? ay : by) && py <= (ay > by ? ay : by);
+        if (cross == 0 && within) {
+            ++on_segment;
+        }
+    }
+    int result = on_segment;
+    (void)result;
+}
+
 extern "C" int calm_kite();
 extern "C" void frost_beacon();
 extern "C" void verdant_bridge();
@@ -99,6 +128,8 @@ int main() {
     binomial_small();
     compute_trimmed_mean();
     simulate_sliding_window_maximum_deque();
+    add_saturated_bytes();
+    test_point_on_segment();
     frost_beacon();
     verdant_bridge();
     placid_quartz();
